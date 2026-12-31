@@ -115,6 +115,41 @@ git clone https://github.com/NIXNAUG/TimeAtmosphere.git
 
 ---
 
+## Windows 版
+
+全屏氛围时钟，时间显示到秒，画面是一片海和天，文件都在 `windows/` 下。
+
+- 只看画面：用浏览器打开 `windows/web/index.html`，按 F 全屏。
+- 安装：在 Windows 上运行 [Releases](https://github.com/NIXNAUG/TimeAtmosphere/releases) 里的 `TimeAtmosphere-windows-setup.exe`，不需要管理员权限。默认显示在最宽的那块屏上，启动时加 `--screen 2` 可以指定第二块。
+- 重新打包：运行 `./windows/build.sh`，需要 Go 和 NSIS，可以在 Mac 上完成。外壳源码在 `windows/app/`。
+- `windows/shell/` 是另一份 C# 外壳，功能相同，需要 .NET 10 SDK，安装包没有用到它。
+- 按键：F 切换全屏，D 用 60 秒演示一整天（再按停止），Esc 退出外壳。移动鼠标会出现一天的进度条，只显示、不能拖。
+- 日出日落：改 `windows/web/index.html` 里的 `LAT`（纬度）和 `NOON`（正午时间），默认是香港。
+- 时钟位置：改同一处的 `CLOCK_X`，0.5 是正中。
+- 字体：Newsreader 和 Noto Serif SC，SIL OFL 1.1 授权，授权文件在 `windows/web/fonts/`。
+
+---
+
+## Mac 版
+
+画面和 Windows 版相同，需要 macOS 13 或更新版本。
+
+- 安装：打开 [Releases](https://github.com/NIXNAUG/TimeAtmosphere/releases) 里的 `TimeAtmosphere-mac.dmg`，把 TimeAtmosphere 拖进 Applications。
+- 按键：F 切换全屏，D 演示一整天，Esc 退出。
+- 重新打包：运行 `./mac/build.sh`，只需要 Xcode 命令行工具。
+
+---
+
+## 安卓海平线版
+
+画面和 Windows 版相同，是单独的应用“海平线时钟”，和原来的安卓版互不影响。需要 Android 8.0 或更新版本。
+
+- 安装：在手机上打开 [Releases](https://github.com/NIXNAUG/TimeAtmosphere/releases) 里的 `TimeAtmosphere-android.apk`。
+- 操作：点一下屏幕出现一天的进度条，只显示、不能拖。返回键退出。
+- 重新打包：运行 `./android-sea/build.sh`，需要 Android SDK（build-tools 34.0.0、android-34）和 JDK，并设置 `ANDROID_HOME`。签名密钥在 `~/.android/timeatmosphere-sea/`，不在项目里。
+
+---
+
 ## 🎯 设计理念
 
 > 时间不只是数字。天空的颜色、空气里浮动的光尘、那一刻心里的句子——把它们揉在一起，才是你感受到的「这一秒」。

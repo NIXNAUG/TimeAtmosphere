@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeAtmosphere</title>
+<style>
+/* Newsreader 与 Noto Serif SC，均为 SIL OFL 1.1 授权，只含用到的字 */
+@font-face { font-family: "TA Digits"; font-weight: 300; src: url(data:font/woff2;base64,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) format("woff2") }
+@font-face { font-family: "TA Serif"; font-weight: 300; src: url(data:font/woff2;base64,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) format("woff2") }
+
+:root { --digits: min(34vh, 16.5vw) }
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100%; overflow: hidden; background: #050a1c; color: #fff }
+body.idle { cursor: none }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block }
+#clock { position: fixed; left: 0; top: 76.5%; text-align: center; white-space: nowrap; text-shadow: 0 0 .6em rgb(4 8 24 / .35); will-change: transform }
+#time { font: 300 var(--digits)/.81 "TA Digits", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.015em; margin-bottom: -.17em; padding-top: .046em }
+#time span { display: inline-block }
+#time span:nth-child(3n) { width: .30em; transform: translateY(-.035em) }
+#line { font: 300 calc(var(--digits) * .098)/1 "TA Serif", "Noto Serif SC", "Source Han Serif SC", SimSun, serif; letter-spacing: .34em; padding-left: .34em; margin-top: 1.43em }
+#axis { position: fixed; left: 12vw; right: 12vw; top: 5vh; opacity: 0; transition: opacity .8s; pointer-events: none; text-shadow: 0 0 .6em rgb(4 8 24 / .5) }
+body:not(.idle) #axis { opacity: 1 }
+#bar { position: relative; height: 28px; background: linear-gradient(rgb(255 255 255 / .45) 0 0) center/100% 1px no-repeat }
+#bar i { position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #fff }
+#names { position: relative; height: 1.6em; font: 300 clamp(12px, 1.5vh, 22px)/1.6 "TA Serif", "Noto Serif SC", SimSun, serif; letter-spacing: .2em }
+#names span { position: absolute }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main id="clock"><div id="time" role="timer"><span></span><span></span><span>:</span><span></span><span></span><span>:</span><span></span><span></span></div><p id="line"></p></main>
+<div id="axis"><div id="bar"><i></i></div><div id="names"></div></div>
+<script>
+/* ===== 纯计算：不依赖页面 ===== */
+const DAY = 24, HZ = .46;              // HZ：海平线离屏幕底边的高度（占屏高）
+const CLOCK_X = .5;                    // 时钟中心的水平位置（占屏宽），固定不动；0 最左，.5 正中，1 最右
+const LAT = 22.3, NOON = 12.4;         // 纬度和正午时间，决定日出日落，默认香港
+// 每行一个时刻，按太阳走到哪里算：6 日出，12 正午，18 日落，0 半夜
+// 颜色依次是：天顶、中段、低空(太阳侧)、天边(太阳侧)、低空(另一侧)、天边(另一侧)、云亮面、云暗面、海水、日月光
+const KEYS = [
+  [ 0.0, '050A1C','0A1534','13274C','1C3557','10213F','182E4C','3A4C70','0B1530','040B18','C8D6F0'],
+  [ 4.2, '071026','0E1D44','1E335F','2E4A72','152A50','20395C','3A4C74','0D1836','05101F','C8D6F0'],
+  [ 5.3, '122252','2E4684','8A6E9C','E09A88','3E4C84','6E6C9A','9C7C9C','25305C','0A1C36','F2B8A0'],
+  [ 6.0, '2A4A8E','7C88BE','F0B096','FFCB88','9C94BE','D8AEB8','FFC0A0','5C6090','123050','FFD2A0'],
+  [ 7.0, '3468B2','86AEDC','EED2C4','FBE0BC','B4C2DE','D8D6DE','FFEBD8','8E9CBE','164466','FFE6C4'],
+  [ 9.0, '2C68BE','74A8E0','BAD4EC','DCE6EA','A8C8E8','CCDDEA','FFFFFF','A2B6D2','125070','FFF4E2'],
+  [12.0, '1D59B0','5494DA','9CC6EC','CBE0EE','94C0EA','C2DAEC','FFFFFF','9DB4D2','0E5274','FFFAF0'],
+  [15.0, '2A60B0','78A2D6','D2CED2','EEDCC2','A6BEDC','CAD0DA','FFF2E0','98A6C4','124A6A','FFEBCB'],
+  [17.0, '34549A','9E9CC2','F0B688','FFD086','B0A0C4','D4AEBA','FFCE9C','75709C','14385A','FFD49A'],
+  [18.0, '26346F','84559A','EA6E58','FFAE5E','7C5EA0','C284A0','FF9A72','473F78','102444','FFBC7C'],
+  [18.7, '182356','563F86','BE5478','F0866A','43428A','7E6498','D8707C','2C2C60','0C1A38','FF9A78'],
+  [19.4, '0D1742','243472','5C4C86','AC7090','263C74','44507E','6E5684','172048','081430','D8B8D0'],
+  [20.6, '060C24','0D1940','1A2E58','2A4668','12264A','1C3452','3C4C74','0B1532','050D1D','C8D6F0'],
+];
+const ROWS = KEYS[0].length - 1, PAL_W = 256;
+// [开始的小时, 时段名, 句子]，沿用安卓版的六句
+const PERIODS = [
+  [ 5, '黎明', '晨光熹微，万物初醒'],
+  [ 7, '早晨', '一日之计在于晨'],
+  [10, '白天', '阳光正好，微风不燥'],
+  [17, '傍晚', '落日余晖，待你而归'],
+  [20, '晚间', '夜幕降临，万家灯火'],
+  [23, '深夜', '万籁俱寂，星河长明'],
+];
+const periodAt = h => PERIODS.filter(p => p[0] <= h).pop() || PERIODS[5];
+const s2l = v => v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
+function hexToOklab(h) {
+  const [r, g, b] = [0, 2, 4].map(i => s2l(parseInt(h.slice(i, i + 2), 16) / 255));
+  const l = Math.cbrt(.4122214708*r + .5363325363*g + .0514459929*b);
+  const m = Math.cbrt(.2119034982*r + .6806995451*g + .1073969566*b);
+  const s = Math.cbrt(.0883024619*r + .2817188376*g + .6299787005*b);
+  return [.2104542553*l + .7936177850*m - .0040720468*s,
+          1.9779984951*l - 2.4285922050*m + .4505937099*s,
+          .0257739070*l + .7827717662*m - .8086757660*s];
+}
+// 一整天的配色表：横向是太阳时，纵向每行一种颜色，数值为 OKLab
+function buildPalette() {
+  const lab = KEYS.map(k => k.slice(1).map(hexToOklab)), n = KEYS.length, out = new Float32Array(PAL_W * ROWS * 4);
+  for (let x = 0; x < PAL_W; x++) {
+    const h = (x + .5) / PAL_W * DAY;
+    let i = n - 1; for (let k = 0; k < n; k++) if (KEYS[k][0] <= h) i = k;
+    const j = (i + 1) % n, span = (KEYS[j][0] - KEYS[i][0] + DAY) % DAY;
+    let f = (h - KEYS[i][0]) / span; f = f * f * (3 - 2 * f) * .5 + f * .5;
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < 4; c++)
+      out[(r * PAL_W + x) * 4 + c] = c < 3 ? lab[i][r][c] * (1 - f) + lab[j][r][c] * f : 1;
+  }
+  return out;
+}
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mixn = (a, b, t) => a + (b - a) * t;
+const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+// 当天的日出日落（钟表时间，小时）
+function sunTimes(date) {
+  const n = Math.floor((Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(date.getFullYear(), 0, 1)) / 864e5) + 1;
+  const dec = -23.44 * Math.cos(2 * Math.PI * (n + 10) / 365.25) * Math.PI / 180, lat = LAT * Math.PI / 180;
+  const c = (Math.sin(-.0145) - Math.sin(lat) * Math.sin(dec)) / (Math.cos(lat) * Math.cos(dec));
+  const half = Math.acos(clamp(c, -.98, .98)) * 12 / Math.PI;
+  return [NOON - half, NOON + half];
+}
+// 月相：0 新月，0.5 满月
+const moonPhase = date => (((date.getTime() / 864e5 + 2440587.5 - 2451550.1) / 29.530588853) % 1 + 1) % 1;
+// 一个时刻的全部位置。x 按屏宽，高度按屏高，从海平线算起
+function scene(h, date) {
+  const [rise, set] = sunTimes(date), day = set - rise;
+  // 太阳时：把日出对到 6，日落对到 18
+  const phi = h >= rise && h <= set ? 6 + (h - rise) / day * 12 : (18 + ((h - set + DAY) % DAY) / (DAY - day) * 12) % DAY;
+  const u = (h - rise) / day, isDay = u >= 0 && u <= 1, v = ((h - set + DAY) % DAY) / (DAY - day);   // u 白天走了多少，v 夜里走了多少
+  const sun = isDay ? { x: mixn(.17, .83, u), e: .86 * Math.sin(Math.PI * u) }
+                    : { x: mixn(.83, .17, ease(v)), e: -.6 * Math.sin(Math.PI * v) };   // 夜里在海平线下面慢慢回到左边
+  // 月亮：日落后约 1 小时出来，日出前约 1 小时落下，每晚都有
+  const m = ((h - set - .9 + DAY) % DAY) / (DAY - day - 1.8), up = m >= 0 && m <= 1;
+  const moon = { x: mixn(.20, .80, m), e: up ? .03 + .43 * Math.sin(Math.PI * m) : -.1, on: up ? ease(m / .07) * ease((1 - m) / .07) : 0, phase: moonPhase(date) };
+  // 岸上的灯：日落后一盏盏亮，23 点后一盏盏灭
+  const since = (h - set + DAY) % DAY, late = (h - 23 + DAY) % DAY;
+  const lights = since > DAY - day ? 0 : ease(since / 1.6) * ease((DAY - day - since) / .5) * (h >= 12 && h < 23 ? 1 : 1 - .92 * ease(late / 2.5));
+  return { phi, sun, moon, lights };
+}
+// 整点的一阵风：24 秒里海面的光亮起来再平下去
+const gust = (minute, sec) => minute === 0 && sec < 24 ? Math.sin(Math.PI * sec / 24) : 0;
+
+/* ===== 着色器一：天空和云，画到一张小图 ===== */
+const SKY = `#version 300 es
+precision highp float;
+uniform vec2 uRes; uniform float uPhi, uTime, uHz, uCover; uniform vec3 uSun, uMoon; uniform sampler2D uPal;
+out vec4 o;
+float hash(vec2 p){ vec3 a = fract(vec3(p.xyx) * vec3(.1031,.1030,.0973)); a += dot(a, a.yzx + 33.33); return fract((a.x+a.y)*a.z); }
+float noise(vec2 x){ vec2 i = floor(x), f = fract(x); f = f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+float fbm(vec2 p){ float s = 0., a = .5; for (int i=0;i<5;i++){ s += a*noise(p); p = mat2(1.62,1.18,-1.18,1.62)*p + 7.3; a *= .5; } return s; }
+vec3 pal(float r){ return textureLod(uPal, vec2(uPhi/24., (r+.5)/10.), 0.).rgb; }
+vec3 lin(vec3 k){ vec3 q = vec3(k.x+.3963377774*k.y+.2158037573*k.z, k.x-.1055613458*k.y-.0638541728*k.z, k.x-.0894841775*k.y-1.2914855480*k.z); q = q*q*q;
+  return max(vec3(4.0767416621*q.x-3.3077115913*q.y+.2309699292*q.z, -1.2684380046*q.x+2.6097574011*q.y-.3413193965*q.z, -.0041960863*q.x-.7034186147*q.y+1.7076147010*q.z), 0.); }
+vec3 blend(vec3 a, vec3 b, float t){ vec3 c = mix(a,b,t); float w = mix(length(a.yz),length(b.yz),t), h = length(c.yz); c.yz *= mix(1., min(w/max(h,.02),2.), .6); return c; }
+void main(){
+  vec2 p = gl_FragCoord.xy / uRes.y; float A = uRes.x/uRes.y, e = max(abs(p.y - uHz), .0005), T = 1. - uHz;
+  float side = smoothstep(.12, .95, abs(p.x/A - uSun.x));
+  vec3 hor = blend(pal(3.), pal(5.), side), low = blend(pal(2.), pal(4.), side), mid = pal(1.), zen = pal(0.);
+  float t = e / T;
+  vec3 c = blend(hor, low, smoothstep(0., .20, t));
+  c = blend(c, mid, smoothstep(.10, .58, t));
+  c = blend(c, zen, smoothstep(.42, 1.15, t));
+  vec3 col = lin(c), sunC = lin(pal(9.));
+  // 日月周围的光晕
+  vec2 ds = vec2(p.x - uSun.x*A, e - uSun.y); float rs = length(ds*vec2(.62,1.));
+  float day = smoothstep(-.10, .02, uSun.y);
+  col += sunC * (.34*exp(-rs*7.) + .10*exp(-rs*2.4)) * day;
+  vec2 dm = vec2(p.x - uMoon.x*A, e - uMoon.y); float rm = length(dm);
+  col += lin(pal(9.)) * (.055*exp(-rm*9.) + .020*exp(-rm*2.6)) * uMoon.z;
+  // 高空薄云：越靠近天边越密越扁，天边留一条干净的缝
+  vec2 q = vec2((p.x - .5*A)/(e+.16), 1./(e+.16));
+  vec2 w = vec2(fbm(q*.55 + uTime*.004), fbm(q*.55 + 19.1));
+  vec2 uv = q*vec2(.42,.95) + (w-.5)*1.7 + vec2(uTime*.0065, 0.);
+  float n = fbm(uv), n2 = fbm(uv + vec2(clamp(ds.x,-1.,1.)*-.22, .20));
+  float th = mix(.62, .36, uCover);
+  float den = smoothstep(th, th+.34, n) * smoothstep(.025, .15, e) * (.55+.45*smoothstep(.0,.35,e));
+  float lit = clamp(.55 + (n - n2)*2.6, 0., 1.) * mix(.55, 1., exp(-rs*1.3));
+  vec3 cl = lin(blend(pal(7.), pal(6.), lit));
+  cl += sunC*.30*exp(-rs*5.)*day + lin(pal(9.))*.05*exp(-rm*7.)*uMoon.z;
+  col = mix(col, cl, den*.86);
+  // 远处贴着海面的云
+  float bank = .020 + .030*fbm(vec2(p.x*1.7 + uTime*.0008, 3.)) - .012;
+  float b = (1. - smoothstep(bank-.012, bank+.006, e + .012*fbm(vec2(p.x*9., e*30.)))) * smoothstep(.45,.62, fbm(vec2(p.x*.9+5., uTime*.0006)));
+  col = mix(col, lin(blend(pal(7.), blend(hor,low,.5), .55)), b*.55);
+  o = vec4(sqrt(min(col, 1.6)/1.6), den);
+}`;
+
+/* ===== 着色器二：太阳、月亮、星星、海面、远岸灯火，画到整个屏幕 ===== */
+const SEA = `#version 300 es
+precision highp float;
+uniform sampler2D uSky, uPal; uniform vec2 uRes; uniform float uPhi, uTime, uHz, uGrain, uSeed, uLights, uClock, uGust; uniform vec3 uSun; uniform vec4 uMoon;
+out vec4 o;
+const float F = .70;   // 一个屏高对应的视角（弧度）
+const float CY = .51;  // 时钟中心在海面高度的几成
+const vec2 POOL = vec2(.94, .31);  // 文字背后压暗的范围（占屏高）
+float hash(vec2 p){ vec3 a = fract(vec3(p.xyx) * vec3(.1031,.1030,.0973)); a += dot(a, a.yzx + 33.33); return fract((a.x+a.y)*a.z); }
+// 噪声和它的坡度
+vec3 noised(vec2 x){ vec2 i = floor(x), f = fract(x), u = f*f*f*(f*(f*6.-15.)+10.), du = 30.*f*f*(f*(f-2.)+1.);
+  float a = hash(i), b = hash(i+vec2(1,0)), c = hash(i+vec2(0,1)), d = hash(i+vec2(1,1));
+  return vec3(a+(b-a)*u.x+(c-a)*u.y+(a-b-c+d)*u.x*u.y, du*vec2(b-a+(a-b-c+d)*u.y, c-a+(a-b-c+d)*u.x)); }
+vec3 pal(float r){ return textureLod(uPal, vec2(uPhi/24., (r+.5)/10.), 0.).rgb; }
+vec3 lin(vec3 k){ vec3 q = vec3(k.x+.3963377774*k.y+.2158037573*k.z, k.x-.1055613458*k.y-.0638541728*k.z, k.x-.0894841775*k.y-1.2914855480*k.z); q = q*q*q;
+  return max(vec3(4.0767416621*q.x-3.3077115913*q.y+.2309699292*q.z, -1.2684380046*q.x+2.6097574011*q.y-.3413193965*q.z, -.0041960863*q.x-.7034186147*q.y+1.7076147010*q.z), 0.); }
+vec3 sky(vec2 p, float A){ vec3 s = textureLod(uSky, vec2(p.x/A, clamp(p.y, uHz+.002, .995)), 0.).rgb; return s*s*1.6; }
+// 海浪坡度：xy 是看得清的浪，z 是远到看不清的细浪，只算它的粗糙度
+vec3 waves(vec2 P, float foot){
+  vec2 s = vec2(0.); float lost = .0010, k = .24, a = .030;
+  for (int i=0;i<9;i++){
+    float an = float(i)*2.4, sp = .55*sqrt(k); vec2 st = vec2(.42,1.);
+    float ca = cos(.35*sin(an)), sa = sin(.35*sin(an)); mat2 R = mat2(ca,-sa,sa,ca);
+    vec3 n = noised(R*(P*st*k) + vec2(.3*sin(an), .8)*uTime*sp + an);
+    vec2 g = (n.yz)*R*st; float keep = 1. - smoothstep(.12, .75, foot*k);
+    s += a*g*keep; lost += a*a*.32*(1.-keep*keep); k *= 1.80; a *= i < 3 ? 1.10 : .90;
+  }
+  return vec3(s, lost);
+}
+float glint(vec2 p, vec3 src, float A, float d, vec3 w){   // src: x, 高度, 亮度
+  float e = max(src.y, .012), dx = src.x*A - p.x;
+  vec2 need = vec2(dx/(e + d + .02)*.5, (e - d)*F*.5), v = vec2(w.z*1.0, w.z*1.6) + 1e-4;
+  vec2 q = need - vec2(w.x*1.0, w.y);
+  float g = exp(-.5*(q.x*q.x/v.x + q.y*q.y/v.y)) / sqrt(v.x*v.y);
+  return g * src.z;
+}
+void main(){
+  vec2 p = gl_FragCoord.xy / uRes.y; float A = uRes.x/uRes.y, px = 1./uRes.y, y = p.y - uHz;
+  vec3 col, L9 = lin(pal(9.));
+  float up = smoothstep(-.014, .010, uSun.y);
+  if (y >= 0.) {
+    vec4 tx = textureLod(uSky, vec2(p.x/A, p.y), 0.); col = tx.rgb*tx.rgb*1.6; float clear = 1. - .92*tx.a;
+    // 太阳：先画光晕，再画日面
+    float r = length((p - vec2(uSun.x*A, uHz+uSun.y)) * vec2(1., 1.06)), R = .0205, out1 = max(r-R, 0.), seen = mix(.35, 1., clear);
+    col += L9*(.62*exp(-out1*42.) + .17*exp(-out1*13.))*up*seen;
+    col = mix(col, max(col, L9*2.4 + .35), (1. - smoothstep(R-.0016, R+.0012, r))*seen);
+    // 月亮：按月相画明暗
+    vec2 m = (p - vec2(uMoon.x*A, uHz+uMoon.y))/.0225; float rm = length(m);
+    if (rm < 1.2 && uMoon.z > 0.) {
+      vec3 N = vec3(m, sqrt(max(0., 1.-dot(m,m)))); float an = (uMoon.w)*6.2831853;
+      float li = smoothstep(-.10,.22, dot(N, vec3(sin(an), .0, -cos(an))));
+      float mare = .80 + .20*smoothstep(.3,.7, noised(m*2.1+4.).x);
+      float disc = 1. - smoothstep(1.-.0022/.0225, 1.+.0008/.0225, rm);
+      col = mix(col, vec3(.90,.93,1.)*mare*li + col*.55 + .014, disc * uMoon.z * mix(.12,1.,li) * mix(.3,1.,clear));
+    }
+    // 星星
+    float nt = uPhi > 12. ? smoothstep(19.0, 20.6, uPhi) : 1. - smoothstep(3.9, 5.1, uPhi);
+    if (nt > 0.) { vec2 g = p*46., id = floor(g), f = fract(g)-.5; float h = hash(id+3.1);
+      if (h > .87) { vec2 c = (vec2(hash(id+7.7), hash(id+11.3))-.5)*.7; float b = pow(hash(id+17.), 5.);
+        float tw = .75+.25*sin(uTime*(.5+hash(id+5.))+h*90.), rr = length(f-c)/46., s = max(.00055+.0005*b, .9*px);
+        col += vec3(.80,.88,1.)*exp(-rr*rr/(s*s))*(.07+1.15*b)*tw*nt*clear*smoothstep(.03,.22,y); } }
+  } else {
+    float d = -y, z = 1./(d*F + .0015), foot = z*z*F*px*1.1;
+    vec2 P = vec2((p.x-.5*A)*z*F, z); vec3 w = waves(P, foot); w.xy *= 1. + .35*uGust; w.z += .0022*uGust;   // 整点时有一阵风
+    float rough = sqrt(w.z);
+    // 反射到天上的哪里：远处看到的多是迎面的浪，反射的是更高处的天，所以海面比天边暗
+    float er = d + 2.*w.y/F + 1.5*rough/F; er = abs(er) + .01;
+    vec3 rf = .5*sky(vec2(p.x + w.x*er*1.6, uHz+er), A) + .25*sky(vec2(p.x + (w.x+rough)*er, uHz+er*1.35+.02), A) + .25*sky(vec2(p.x + (w.x-rough)*er, uHz+er*.7), A);
+    float cs = clamp(d*F + w.y + .9*rough, 0., 1.), fr = .02 + .98*pow(1.-cs, 5.);
+    fr = mix(fr, .60, .35*smoothstep(.10,.0,d));
+    vec3 wat = lin(pal(8.)); col = mix(wat*(1. + 1.6*max(w.y,0.)*4.), rf, fr);
+    // 日月在水面的光路
+    float fine = 1. - smoothstep(.02, .16, foot), sp = noised(P*vec2(5.,15.) + vec2(uTime*.35, uTime*.9)).x * .6 + noised(P*vec2(11.,31.) - vec2(uTime*.5, uTime*1.3)).x * .4;
+    sp = mix(.40, .02 + 1.5*smoothstep(.48,.74,sp), fine);
+    float gs = glint(p, vec3(uSun.xy, up), A, d, w)*(1. + 1.1*uGust)*.0085*mix(1.25,.55,smoothstep(.0,.5,uSun.y));
+    float gm = glint(p, uMoon.xyz, A, d, w)*(1. + 1.1*uGust)*.0038*(.35+.65*(.5-.5*cos(uMoon.w*6.2831853)));
+    col += L9*((1.-exp(-gs*(.35+sp)*1.15))*1.25 + (1.-exp(-gm*(.35+sp)))*.55);
+    // 远处一丝雾气，让海天相接处柔和
+    col = mix(col, sky(vec2(p.x, uHz+.012), A), .30*exp(-d*90.));
+  }
+  // 远岸和岸上的灯
+  float lx0 = p.x/A, h1 = exp(-pow((lx0-.485)/.045,2.)), h2 = exp(-pow((lx0-.535)/.030,2.)), h3 = exp(-pow((lx0-.505)/.075,2.));
+  float rg = noised(vec2(p.x*22., 5.)).x*.6 + noised(vec2(p.x*61., 9.)).x*.4;
+  float land = (.0085*h1 + .0060*h2 + .0045*h3)*(.72+.56*rg) - .0012;
+  if (y >= 0.) col = mix(col, lin(pal(7.))*.55 + sky(vec2(p.x, uHz+.02), A)*.30, (1.-smoothstep(land-px, land+px, y))*smoothstep(0.,.0015,land)*.62);
+  if (uLights > 0.) {
+    float cw = .0125, id0 = floor(p.x/cw);
+    for (int i=-2;i<=2;i++){ float id = id0+float(i), h = hash(vec2(id, 2.7)), on = smoothstep(h*.95, h*.95+.05, uLights);
+      float lx = (id+.2+.6*hash(vec2(id,9.1)))*cw, l1 = exp(-pow((lx/A-.505)/.055,2.));
+      if (hash(vec2(id,5.5)) > .62*l1) continue;
+      float ly = .0022 + .0055*hash(vec2(id,1.3)), b = (.12+.88*pow(hash(vec2(id,4.4)),2.5))*on*(.94+.06*sin(uTime*1.7+h*40.)); vec3 lc = mix(vec3(1.,.52,.20), vec3(1.,.78,.52), hash(vec2(id,8.8)));
+      vec2 dl = vec2(p.x-lx, y-ly); col += lc*b*(1.1*exp(-dot(dl,dl)/(.0013*.0013)) + .06*exp(-length(dl)/.006));
+      if (y < 0.) { float ripple = noised(vec2(p.x*26., y*260.+uTime*.7)).x, wob = (ripple-.5)*.007*smoothstep(0.,.06,-y), q = (p.x-lx+wob)/(.0017+.026*-y);
+        col += lc*b*.20*exp(-q*q)*exp(y*(13.+22.*hash(vec2(id,6.6))))*(.35+1.1*smoothstep(.3,.8,ripple)); } }
+  }
+  // 文字背后压一点亮度
+  vec2 k = (p - vec2(uClock*A, uHz*CY))/POOL; float pool = exp(-pow(dot(k,k),1.5))*smoothstep(0., .022, -y), lum = dot(col, vec3(.2126,.7152,.0722));
+  col *= mix(1., min(1., .165/max(lum,.001)), pool);
+  // 四角稍暗；亮部慢慢变白，像胶片
+  vec2 v = vec2((p.x/A-.5)*1.25, (p.y-.5)); col *= 1. - .42*smoothstep(.25,.85,length(v));
+  float pk = max(col.r, max(col.g, col.b)); if (pk > .72) { float np = .72 + .28*(1.-exp(-(pk-.72)/.28)); col *= np/pk; col = mix(col, vec3(np), clamp((pk-.95)*.55, 0., .8)); }
+  col = clamp(col, 0., 1.); col = mix(col*12.92, 1.055*pow(max(col,vec3(1e-5)), vec3(1./2.4))-.055, step(.0031308, col));
+  col += (hash(gl_FragCoord.xy+uSeed) + hash(gl_FragCoord.xy+uSeed+57.31) - 1.)*uGrain;
+  o = vec4(col, 1.);
+}`;
+</script>
+<script>
+/* ===== 画面 ===== */
+const $ = id => document.getElementById(id), canvas = $('c'), clock = $('clock'), line = $('line'), dot = $('bar').firstElementChild;
+const digits = [...$('time').children], still = matchMedia('(prefers-reduced-motion: reduce)'), q = new URLSearchParams(location.search);
+const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
+const SKY_H = 480;
+let P1, P2, pal, skyTex, fbo, fw = 0, quality = +q.get('q') || 1, count = 0;
+
+function program(fs) {
+  const p = gl.createProgram(), VS = '#version 300 es\nvoid main(){ vec2 v = vec2((gl_VertexID<<1)&2, gl_VertexID&2); gl_Position = vec4(v*2.-1., 0., 1.); }';
+  for (const [t, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i).name; u[a] = gl.getUniformLocation(p, a); }
+  return { p, u };
+}
+function texture(wrapS) {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, wrapS], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  return t;
+}
+function setup() {
+  P1 = program(SKY); P2 = program(SEA);
+  gl.bindVertexArray(gl.createVertexArray());
+  gl.activeTexture(gl.TEXTURE0);
+  pal = texture(gl.REPEAT);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, PAL_W, ROWS, 0, gl.RGBA, gl.FLOAT, buildPalette());
+  skyTex = texture(gl.CLAMP_TO_EDGE); fbo = gl.createFramebuffer(); fw = 0; resize();
+}
+function resize() {
+  const d = (devicePixelRatio || 1) * quality;
+  canvas.width = Math.round(innerWidth * d); canvas.height = Math.round(innerHeight * d); count = 0;
+  const w = Math.max(16, Math.round(SKY_H * innerWidth / innerHeight));
+  if (gl && w !== fw) {
+    fw = w; gl.bindTexture(gl.TEXTURE_2D, skyTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB10_A2, fw, SKY_H, 0, gl.RGBA, gl.UNSIGNED_INT_2_10_10_10_REV, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, skyTex, 0);
+  }
+}
+function draw(S, sea, cloud, wind, everyFrame) {
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, pal); gl.activeTexture(gl.TEXTURE0);
+  if (everyFrame || count++ % 5 === 0) {                   // 天空变得慢，每 5 帧画一次就够
+    gl.bindTexture(gl.TEXTURE_2D, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, fw, SKY_H); gl.useProgram(P1.p);
+    gl.uniform1i(P1.u.uPal, 1); gl.uniform2f(P1.u.uRes, fw, SKY_H); gl.uniform1f(P1.u.uPhi, S.phi); gl.uniform1f(P1.u.uTime, cloud);
+    gl.uniform1f(P1.u.uHz, HZ); gl.uniform1f(P1.u.uCover, .5);
+    gl.uniform3f(P1.u.uSun, S.sun.x, S.sun.e, 1); gl.uniform3f(P1.u.uMoon, S.moon.x, S.moon.e, S.moon.on);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  gl.bindTexture(gl.TEXTURE_2D, skyTex);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.useProgram(P2.p);
+  gl.uniform1i(P2.u.uSky, 0); gl.uniform1i(P2.u.uPal, 1); gl.uniform2f(P2.u.uRes, canvas.width, canvas.height);
+  gl.uniform1f(P2.u.uPhi, S.phi); gl.uniform1f(P2.u.uTime, sea); gl.uniform1f(P2.u.uHz, HZ); gl.uniform1f(P2.u.uGust, wind);
+  gl.uniform1f(P2.u.uGrain, 1.5 / 255); gl.uniform1f(P2.u.uSeed, Math.random() * 97); gl.uniform1f(P2.u.uLights, S.lights); gl.uniform1f(P2.u.uClock, side);
+  gl.uniform3f(P2.u.uSun, S.sun.x, S.sun.e, 1); gl.uniform4f(P2.u.uMoon, S.moon.x, S.moon.e, S.moon.on, S.moon.phase);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+
+/* ===== 时间：跟系统时钟走，精确到秒 ===== */
+let preview = null, demo = +q.get('day') || 0, demoStart = 0, shown = '', shownLine = '', shift = 0;
+// ?t=18:12 定格在某一刻；?day=60 用 60 秒走完一天；?at=17:59:50 从某一刻开始正常走，用来看整点效果
+if (q.get('at')) { const [a, b, c] = q.get('at').split(':').map(Number), d = new Date(); shift = ((a * 60 + (b || 0)) * 60 + (c || 0) - (d.getHours() * 60 + d.getMinutes()) * 60 - d.getSeconds()) * 1000; }
+const clockNow = () => new Date(Date.now() + shift);
+if (q.get('t')) { const [a, b, c] = q.get('t').split(':').map(Number); preview = a + (b || 0) / 60 + (c || 0) / 3600; }
+function readHour(ms) {
+  if (demo) return ((ms - demoStart) / 1000 / demo * DAY + 5) % DAY;
+  if (preview !== null) return preview;
+  const d = clockNow(); return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
+}
+// 时钟的位置：水平固定在 CLOCK_X，窗口太窄时往里收，文字不出屏
+let side = CLOCK_X, halfW = 0;
+const measure = () => { halfW = clock.offsetWidth / 2; };
+function place(h) {
+  const half = (halfW + innerHeight * .06) / innerWidth;
+  side = half > .5 ? .5 : clamp(CLOCK_X, half, 1 - half);
+  const y = Math.sin(h * 60 / 97 * 2 * Math.PI) * innerHeight * .008;       // 上下极慢地挪一点，保护屏幕
+  clock.style.transform = `translate(${side * innerWidth}px, ${y}px) translate(-50%, -50%)`;
+  clock.style.opacity = (h >= 23.5 || h < 4.5) ? .88 : 1;
+}
+function swap(el, text, quick) {
+  if (el.textContent === text) return;
+  if (quick || still.matches) { el.textContent = text; return; }
+  el.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(.05em)' }], { duration: 700, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
+    el.textContent = text;
+    el.animate([{ opacity: 0, filter: 'blur(.05em)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 1100, easing: 'ease-out', fill: 'forwards' });
+  };
+}
+function text(h) {
+  const t = Math.floor(h * 3600 + 1e-3) % 86400, two = n => String(n).padStart(2, '0'), m = t / 60 | 0;
+  const s = two(m / 60 | 0) + ':' + two(m % 60) + ':' + two(t % 60), quick = demo || preview !== null || !shown;
+  if (s !== shown) {                                       // 到点立即换，不做淡入淡出，保证读数准
+    for (let i = 0; i < 8; i++) if (digits[i].textContent !== s[i]) digits[i].textContent = s[i];
+    dot.style.left = ((t + 86400 - 300 * 60) % 86400) / 864 + '%';
+    if (s.slice(0, 5) !== shown.slice(0, 5)) document.title = s.slice(0, 5);
+    shown = s;
+  }
+  const l = periodAt(m / 60)[2];
+  if (l !== shownLine) { swap(line, l, quick); shownLine = l; }
+}
+let last = -1e9, sea = 0, cloud = 0, slow = 0;
+{ const d = clockNow(); sea = cloud = ((d.getHours() + 20) % 24 * 60 + d.getMinutes()) * 60 + d.getSeconds(); if (q.get('t')) sea = cloud = 1010; }
+function frame(ms) {
+  requestAnimationFrame(frame);
+  if (ms - last < 1000 / 31) return;                       // 30 帧足够
+  const gap = ms - last, dt = Math.min(.1, gap / 1000); last = ms;
+  if (!still.matches) { sea = (sea + dt) % 86400; cloud = (cloud + dt * (demo ? 40 : 1)) % 864000; }
+  const h = readHour(ms), d = clockNow(), S = scene(h, d), live = !demo && preview === null && !still.matches;
+  text(h); place(h);
+  if (gl && !gl.isContextLost()) draw(S, sea, cloud, live ? gust(d.getMinutes(), d.getSeconds() + d.getMilliseconds() / 1000) : 0, !live);
+  // 显卡跟不上就降低一档清晰度，最低到一半
+  slow = gap < 1000 && gap > 52 ? slow + 1 : Math.max(0, slow - .5);
+  if (slow > 60 && quality > .5 && !q.get('q')) { quality = Math.max(.5, quality - .2); slow = 0; resize(); }
+}
+
+/* ===== 交互：鼠标一动或点一下屏幕出现进度条，3 秒后隐去，进度条只显示、不能拖 ===== */
+let idleTimer;
+const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(() => document.body.classList.add('idle'), 3000); };
+addEventListener('pointermove', wake); addEventListener('pointerdown', wake);
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') window.chrome?.webview?.postMessage('exit');   // 在 Windows 外壳里按 Esc 退出
+  if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  if (e.key === 'd' || e.key === 'D') { demo = demo ? 0 : 60; demoStart = performance.now(); }
+});
+for (const [h, name] of PERIODS) { const s = document.createElement('span'); s.textContent = name; s.style.left = ((h * 60 + 1440 - 300) % 1440) / 14.4 + '%'; $('names').append(s); }
+
+/* ===== 屏幕常亮 ===== */
+const awake = () => { if (document.visibilityState === 'visible') navigator.wakeLock?.request('screen').catch(() => {}); };
+document.addEventListener('visibilitychange', () => { awake(); if (!document.hidden) text(readHour(performance.now())); }); awake();
+
+canvas.addEventListener('webglcontextlost', e => e.preventDefault());
+canvas.addEventListener('webglcontextrestored', setup);
+addEventListener('resize', () => { resize(); measure(); });
+document.body.classList.add('idle');
+if (gl) setup();
+// 数字单独对准系统时钟的整秒更新，画面卡顿时秒数也不会慢
+const tick = () => { text(readHour(performance.now())); setTimeout(tick, 1001 - (Date.now() + shift) % 1000); };
+tick(); measure(); document.fonts.ready.then(measure);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
