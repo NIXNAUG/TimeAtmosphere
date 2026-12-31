@@ -14,8 +14,8 @@ for p in "${pids[@]}"; do wait "$p"; done
 lipo -create "$work/arm64" "$work/x86_64" -output "$app/Contents/MacOS/TimeAtmosphere"
 cp -R windows/web "$app/Contents/Resources/web"
 for n in 16 32 128 256 512; do
-  "$work/icon" "$work/i.iconset/icon_${n}x${n}.png" $n
-  "$work/icon" "$work/i.iconset/icon_${n}x${n}@2x.png" $((n * 2))
+  "$work/icon" assets/icon.png "$work/i.iconset/icon_${n}x${n}.png" $n
+  "$work/icon" assets/icon.png "$work/i.iconset/icon_${n}x${n}@2x.png" $((n * 2))
 done
 iconutil -c icns "$work/i.iconset" -o "$app/Contents/Resources/icon.icns"
 cat > "$app/Contents/Info.plist" <<'P'
@@ -28,7 +28,7 @@ cat > "$app/Contents/Info.plist" <<'P'
 <key>CFBundleIconFile</key><string>icon</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>27.1</string>
-<key>CFBundleVersion</key><string>3</string>
+<key>CFBundleVersion</key><string>4</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
